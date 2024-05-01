@@ -51,9 +51,23 @@ const PostCard = ({ item }) => {
     <Card className="">
       <CardHeader
         avatar={
-          <Avatar sx={{ bgcolor: red[500] }} aria-label="recipe">
-            R
-          </Avatar>
+          item.user?.proImage === "" ? (
+            <Avatar
+              sx={{
+                height: "3rem",
+                width: "3rem",
+                fontSize: "1rem",
+                bgcolor: red[500]
+              }}
+            >
+              {item.user.firstName[0]}
+            </Avatar>
+          ) : (
+            <Avatar
+              sx={{ width: "3rem", height: "3rem" }}
+              src={item.user?.proImage}
+            ></Avatar>
+          )
         }
         action={
           <IconButton aria-label="settings">
@@ -68,17 +82,20 @@ const PostCard = ({ item }) => {
           item.user.lastName.toLowerCase()
         }
       />
-      {/* <CardMedia
-        component="img"
-        height="194"
-        image={item.image}
-        alt="Paella dish"
-      /> */}
-      <img
-        className="w-full max-h-[30rem] object-cover object-top"
-        src={item.image}
-        alt=""
-      />
+
+      {item.image !== null ? (
+        <img
+          className="w-full max-h-[30rem] object-cover object-top"
+          src={item.image}
+          alt=""
+        />
+      ) : (
+        <video
+          controls
+          className="w-full h-full"
+          src="https://videos.pexels.com/video-files/855828/855828-sd_640_360_30fps.mp4"
+        ></video>
+      )}
       <CardContent>
         <Typography variant="body2" color="text.secondary">
           {item.caption}
@@ -125,11 +142,19 @@ const PostCard = ({ item }) => {
           <div className="mx-3 my-5 space-y-2 text-xs">
             {item.comments?.map((comment) => (
               <div className="flex items-center space-x-5">
-                <Avatar
-                  sx={{ height: "2rem", width: "2rem", fontSize: ".7rem" }}
-                >
-                  {comment.user.firstName[0]}
-                </Avatar>
+                {comment.user?.proImage === "" ? (
+                  <Avatar
+                    sx={{ height: "2rem", width: "2rem", fontSize: ".7rem" }}
+                  >
+                    {comment.user.firstName[0]}
+                  </Avatar>
+                ) : (
+                  <Avatar
+                    sx={{ width: "2rem", height: "2rem" }}
+                    src={comment.user?.proImage}
+                  ></Avatar>
+                )}
+
                 <p>{comment.content}</p>
               </div>
             ))}
