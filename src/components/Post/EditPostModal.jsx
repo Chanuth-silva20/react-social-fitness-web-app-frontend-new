@@ -21,15 +21,14 @@ const style = {
 };
 
 const EditPostModal = ({ open, handleClose, post }) => {
-  // Receive post object as props
   const dispatch = useDispatch();
 
   const formik = useFormik({
     initialValues: {
-      caption: post.caption || "", // Populate form field with existing post content
+      caption: post.caption || "", 
     },
     onSubmit: (values) => {
-      dispatch(updatePostAction(post.id, values)); // Dispatch action to update post
+      dispatch(updatePostAction(post.id, values));
       handleClose();
     },
   });
